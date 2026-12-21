@@ -167,6 +167,8 @@ h2{font-size:clamp(1.9rem,3.6vw,2.8rem);line-height:1.12;letter-spacing:-.02em;f
 .gi:hover figcaption,.gi:focus figcaption{transform:none;opacity:1}
 .gi figcaption small{display:block;font-weight:400;opacity:.8}
 @media(max-width:900px){.gal{grid-template-columns:1fr 1fr;grid-auto-rows:160px}.gi figcaption{opacity:1;transform:none}}
+.gsub{margin:40px 0 0;font-size:1.25rem;color:var(--ink)}.gsub small{display:block;font-size:.95rem;font-weight:400;color:var(--muted);margin-top:4px}.gsub+.gal{margin-top:18px}
+.gal.named figcaption{opacity:1;transform:none}.gal.named .gi.w:not(.t) img{object-position:50% 22%}.gi img[src*="22-mtic"]{object-position:72% 50%}@media(max-width:900px){.gi img[src*="22-mtic"]{object-position:0 50%}}
 .lb{position:fixed;inset:0;background:rgba(5,12,24,.94);display:none;place-items:center;z-index:100;padding:4vw}
 .lb.open{display:grid;animation:fade .3s}
 .lb img{max-height:80vh;border-radius:10px}
@@ -454,6 +456,9 @@ html{font-size:112.5%}
   <div class="wrap">
     <span class="mono kicker rv">Gallery</span>
     <h2 class="rv">Talks, teams and milestones.</h2>
+    <h3 class="gsub rv">MTIC 2026, IISER Bhopal<small>23rd International Conference on Modern Trends in Inorganic Chemistry, 8–12 December 2026</small></h3>
+    <div class="gal named rv" id="galm"></div>
+    <h3 class="gsub rv">More talks, teams and milestones</h3>
     <div class="gal rv" id="gal"></div>
   </div>
 </section>
@@ -548,6 +553,14 @@ var tg=document.getElementById('toggle');tg.onclick=function(){var o=all.classLi
 
 /* gallery */
 var G=[
+ {m:1,s:'images/22-mtic-2026-talk.jpg',c:'Invited speaker, MTIC 2026, IISER Bhopal',d:'Emerging Investigators flash talk · An organic cage nanoreactor hosting a five-metal alloy',k:'w t'},
+ {m:1,s:'images/15-mtic-2026-banner.jpg',c:'At MTIC 2026, IISER Bhopal',d:'8–12 December 2026',k:'t'},
+ {m:1,s:'images/16-mtic-2026-jemmis.jpg',c:'With Prof. E. D. Jemmis',d:'IISc Bengaluru · Plenary speaker',k:'t'},
+ {m:1,s:'images/17-mtic-2026-layfield-mukherjee.jpg',c:'With speakers and session chairs at MTIC 2026',d:'From left: Prof. Richard Layfield (University of Sussex), Dr. Arpan Mondal (IACS Kolkata), Prof. S. P. Rath (IIT Kanpur), Prof. P. S. Mukherjee (IISc Bengaluru), Prof. Sundargopal Ghosh (IIT Madras) and me',k:'w t'},
+ {m:1,s:'images/18-mtic-2026-kalyanaraman.jpg',c:'With Dr. Shivkumar Kalyanaraman',d:'CEO, ANRF · Keynote speaker',k:'t'},
+ {m:1,s:'images/19-mtic-2026-yamada.jpg',c:'With Prof. Yusuke Yamada',d:'Osaka Metropolitan University · Invited speaker',k:'t'},
+ {m:1,s:'images/20-mtic-2026-delegates.jpg',c:'With Prof. Szymon Chorąży and Dr. José J. Baldoví',d:'Jagiellonian University, Poland (left) · University of Valencia, Spain (centre)',k:'w'},
+ {m:1,s:'images/21-mtic-2026-certificate.jpg',c:'Certificate for my talk at MTIC 2026',d:'Signed by the convener, Prof. Sanjit Konar',k:'w'},
  {s:'images/05-csche-2026.jpg',c:'Invited talk, CSChE 2026 Toronto',d:'Nitrate reduction to ammonia with high-entropy alloy nanoclusters',k:'w t'},
  {s:'images/06-polanyi.jpg',c:'With Nobel Laureate John C. Polanyi',d:'Chemistry 1986 · CSChE 2026'},
  {s:'images/07-roberts.jpg',c:'With Nobel Laureate Richard J. Roberts',d:'Physiology or Medicine 1993 · TIFR Mumbai'},
@@ -560,12 +573,14 @@ var G=[
  {s:'images/08-duari.jpg',c:'With Prof. Debiprasad Duari',d:'Astrophysicist and science communicator'},
  {s:'images/13-phd-advisor.jpg',c:'With my Ph.D. advisor',d:'After the doctoral defence',k:'w'}
 ];
-var gal=document.getElementById('gal');
-G.forEach(function(g,i){gal.insertAdjacentHTML('beforeend','<figure class="gi '+(g.k||'')+'" tabindex="0" data-i="'+i+'"><img loading="lazy" src="'+g.s+'" alt="'+g.c+'"><figcaption>'+g.c+'<small>'+g.d+'</small></figcaption></figure>')});
+var gal=document.getElementById('gal'),galm=document.getElementById('galm');
+G.forEach(function(g,i){(g.m?galm:gal).insertAdjacentHTML('beforeend','<figure class="gi '+(g.k||'')+'" tabindex="0" data-i="'+i+'"><img loading="lazy" src="'+g.s+'" alt="'+g.c+'"><figcaption>'+g.c+'<small>'+g.d+'</small></figcaption></figure>')});
 var lb=document.getElementById('lb'),li=document.getElementById('lbi'),lc=document.getElementById('lbc'),cur=0;
 function show(i){cur=(i+G.length)%G.length;li.src=G[cur].s;li.alt=G[cur].c;lc.textContent=G[cur].c+' · '+G[cur].d;lb.classList.add('open')}
-gal.addEventListener('click',function(e){var fg=e.target.closest('.gi');if(fg)show(+fg.dataset.i)});
-gal.addEventListener('keydown',function(e){var fg=e.target.closest('.gi');if(fg&&e.key==='Enter')show(+fg.dataset.i)});
+[galm,gal].forEach(function(el){
+ el.addEventListener('click',function(e){var fg=e.target.closest('.gi');if(fg)show(+fg.dataset.i)});
+ el.addEventListener('keydown',function(e){var fg=e.target.closest('.gi');if(fg&&e.key==='Enter')show(+fg.dataset.i)});
+});
 document.getElementById('lbx').onclick=function(){lb.classList.remove('open')};
 document.getElementById('lbp').onclick=function(){show(cur-1)};document.getElementById('lbn').onclick=function(){show(cur+1)};
 lb.addEventListener('click',function(e){if(e.target===lb)lb.classList.remove('open')});
