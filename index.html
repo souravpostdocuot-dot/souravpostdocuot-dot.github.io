@@ -64,14 +64,14 @@ h2{font-size:clamp(1.9rem,3.6vw,2.8rem);line-height:1.12;letter-spacing:-.02em;f
 .photo .tag{position:absolute;left:-26px;bottom:28px;background:#fff;color:var(--ink);border-radius:12px;padding:10px 14px;font-size:.82rem;font-weight:600;box-shadow:0 18px 40px -16px rgba(0,0,0,.5);display:flex;gap:10px;align-items:center;animation:float 5s ease-in-out infinite}
 .photo .tag img{width:30px;height:30px;object-fit:contain;border:0;border-radius:0;aspect-ratio:auto}
 @keyframes float{50%{transform:translateY(-8px)}}
-.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;margin-top:44px;background:rgba(255,255,255,.08);border-radius:16px;overflow:hidden;max-width:640px}
-.stat{background:rgba(10,22,40,.6);padding:16px 18px}
+.stats{display:grid;grid-template-columns:repeat(5,1fr);gap:1px;margin-top:44px;background:rgba(255,255,255,.08);border-radius:16px;overflow:hidden;max-width:640px}
+.stat{background:rgba(10,22,40,.6);padding:16px}
 .stat b{display:block;font-size:1.9rem;font-weight:800;letter-spacing:-.02em}
 .stat span{font-size:.78rem;color:#9fb0c8}
 .scroll{position:absolute;bottom:22px;left:50%;transform:translateX(-50%);width:24px;height:38px;border:2px solid rgba(255,255,255,.35);border-radius:14px}
 .scroll:after{content:"";position:absolute;left:50%;top:7px;width:4px;height:8px;margin-left:-2px;border-radius:2px;background:#fff;animation:sc 1.8s infinite}
 @keyframes sc{to{transform:translateY(12px);opacity:0}}
-@media(max-width:860px){.hero .wrap{grid-template-columns:1fr}.photo{order:-1;width:190px}.photo .ring{inset:-6px;filter:blur(14px)}.photo .tag{display:none}.stats{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:860px){.hero .wrap{grid-template-columns:1fr}.photo{order:-1;width:190px}.photo .ring{inset:-6px;filter:blur(14px)}.photo .tag{display:none}.stats{grid-template-columns:repeat(2,1fr)}.stat:first-child{grid-column:span 2}}
 
 /* logos marquee */
 .logos{background:#fff;border-bottom:1px solid var(--line);padding:26px 0;overflow:hidden}
@@ -242,6 +242,7 @@ html{font-size:112.5%}
         <div class="stat"><b data-n="24">0</b><span>Peer-reviewed articles</span></div>
         <div class="stat"><b data-n="1562" data-c>0</b><span>Citations</span></div>
         <div class="stat"><b data-n="17">0</b><span>h-index</span></div>
+        <div class="stat"><b data-n="20">0</b><span>i10-index</span></div>
         <div class="stat"><b data-n="5">0</b><span>Patent applications</span></div>
       </div>
     </div>
